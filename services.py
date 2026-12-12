@@ -15,10 +15,12 @@ from models import (
     HammySammichScore,
 )
 import httpx
+from zoneinfo import ZoneInfo
 
 NHL_BASE = "https://api-web.nhle.com/v1"
 
-ET = timezone(timedelta(hours=-4))
+# Named zone, not a fixed offset, so DST (EDT -4 / EST -5) is applied per date.
+ET = ZoneInfo("America/New_York")
 
 ROUND_LABELS = {
     1: "First Round",
