@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone, date
 from sqlmodel import SQLModel, Session, create_engine
 from models import User, Season, Team, Series, Game, ScoringConfig, Bet, Prediction, Badge
 from enums import BetStatus, GameStatus
+from services import ET
 
 
 @pytest.fixture(name="engine")
@@ -67,7 +68,7 @@ def team_away(session):
 @pytest.fixture
 def future_game(session, team_home, team_away):
     now_utc = datetime.now(timezone.utc)
-    today_et = now_utc.astimezone(timezone(timedelta(hours=-4))).date()
+    today_et = now_utc.astimezone(ET).date()
     start = now_utc + timedelta(hours=2)
     g = Game(
         api_id=100,
